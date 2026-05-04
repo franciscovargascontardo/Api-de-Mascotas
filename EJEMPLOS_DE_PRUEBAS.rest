@@ -1,0 +1,120 @@
+### 🐾 API de Mascotas - Ejemplos de Pruebas
+
+Este archivo contiene ejemplos de cómo probar todos los endpoints de la API.
+Puedes usar Thunder Client, Postman, Insomnia o cualquier cliente HTTP.
+
+---
+
+### 1️⃣ OBTENER RUTA PRINCIPAL
+GET http://localhost:3000/
+
+---
+
+### 2️⃣ OBTENER TODAS LAS MASCOTAS
+GET http://localhost:3000/pets
+
+---
+
+### 3️⃣ CREAR UNA NUEVA MASCOTA (Ejemplo 1)
+POST http://localhost:3000/pets
+Content-Type: application/json
+
+{
+  "name": "Max",
+  "species": "Perro",
+  "mood": "feliz",
+  "age": 3
+}
+
+---
+
+### 3️⃣ CREAR UNA NUEVA MASCOTA (Ejemplo 2)
+POST http://localhost:3000/pets
+Content-Type: application/json
+
+{
+  "name": "Miau",
+  "species": "Gato",
+  "mood": "tranquilo",
+  "age": 2
+}
+
+---
+
+### 3️⃣ CREAR UNA NUEVA MASCOTA (Ejemplo 3)
+POST http://localhost:3000/pets
+Content-Type: application/json
+
+{
+  "name": "Tweety",
+  "species": "Pájaro",
+  "mood": "energético",
+  "age": 1
+}
+
+---
+
+### 4️⃣ OBTENER UNA MASCOTA POR ID
+## ⚠️ REEMPLAZA "ID_AQUI" con un ID real de una mascota creada
+GET http://localhost:3000/pets/ID_AQUI
+
+---
+
+### 5️⃣ ACTUALIZAR UNA MASCOTA
+## ⚠️ REEMPLAZA "ID_AQUI" con un ID real de una mascota creada
+PUT http://localhost:3000/pets/ID_AQUI
+Content-Type: application/json
+
+{
+  "mood": "triste"
+}
+
+---
+
+### 5️⃣ ACTUALIZAR MÚLTIPLES CAMPOS
+## ⚠️ REEMPLAZA "ID_AQUI" con un ID real de una mascota creada
+PUT http://localhost:3000/pets/ID_AQUI
+Content-Type: application/json
+
+{
+  "name": "Max Actualizado",
+  "age": 4,
+  "mood": "energético"
+}
+
+---
+
+### 6️⃣ ELIMINAR UNA MASCOTA
+## ⚠️ REEMPLAZA "ID_AQUI" con un ID real de una mascota creada
+DELETE http://localhost:3000/pets/ID_AQUI
+
+---
+
+## 📋 Pasos para probar:
+
+1. **Inicia el servidor** con: `npm start`
+2. **Obtén todas las mascotas** primero (GET /pets) para ver los IDs disponibles
+3. **Crea nuevas mascotas** usando POST
+4. **Consulta, actualiza y elimina** mascotas específicas usando sus IDs
+
+---
+
+## ✨ Estados de ánimo disponibles:
+- feliz
+- triste
+- enojado
+- asustado
+- tranquilo
+- energético
+
+---
+
+## 🎯 Casos de prueba sugeridos:
+
+✅ Crear mascota "Firulais" (Perro, feliz, edad 5)
+✅ Crear mascota "Garfield" (Gato, tranquilo, edad 4)
+✅ Crear mascota "Polly" (Loro, energético, edad 2)
+✅ Listar todas las mascotas
+✅ Cambiar el estado de ánimo de una mascota a "triste"
+✅ Actualizar la edad de una mascota
+✅ Eliminar una mascota y verificar que desaparece del listado
